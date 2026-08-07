@@ -12,7 +12,7 @@ set more off
 
 cd "/Users/jeron/Documents/TESIS/Primeras tablas"
 
-use "/Users/jeron/Documents/TESIS/Bases de datos/DRIL_P_clean.dta", clear
+use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Bases de datos/DRIL_P_clean.dta", clear
 
 * --- Verificar/instalar estout (esttab) si hiciera falta ---
 cap which esttab

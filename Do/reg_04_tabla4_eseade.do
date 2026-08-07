@@ -20,8 +20,6 @@ use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Bases de datos/DRIL_P_clean.dta",
 * --- Verificar/instalar estout (esttab) si hiciera falta ---
 cap which esttab
 if _rc ssc install estout, replace
-
-reg N_min mort_inf_prom_1990_2024 ln_vab_2024
 *---------------------------------------------------------
 * ETIQUETAS DE VARIABLES
 *---------------------------------------------------------
@@ -43,6 +41,7 @@ local outfile "Tabla4_ESEADE.rtf"
 * (primer bloque: incluye título, encabezados de columna y numeración)
 *=========================================================
 estimates clear
+
 
 reg pilar1_tamano_estado N_min, robust
 estimates store m1
