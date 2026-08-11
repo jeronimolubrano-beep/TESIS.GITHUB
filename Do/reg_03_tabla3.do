@@ -10,7 +10,7 @@
 clear all
 set more off
 
-cd "/Users/jeron/Documents/TESIS/Primeras tablas"
+cd "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Primeras tablas"
 
 use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Bases de datos/DRIL_P_clean.dta", clear
 
@@ -26,7 +26,7 @@ label variable rile_prom            "RILE"
 label variable pct_anios_pj         "% Años PJ"
 label variable pct_pj_2001_2026     "% PJ 2001-2026"
 label variable pct_pj_2015_2026     "% PJ 2015-2026"
-label variable ln_vab_2024          "Ln VAB 2024"
+label variable ln_vab_pc_2024       "Ln VAB per cápita 2024"
 label variable tasa_informal_independientes "Informalidad (independientes)"
 label variable itpp_2023            "ITPP 2023"
 
@@ -41,13 +41,13 @@ estimates clear
 reg tasa_informal_independientes N_min, robust
 estimates store m1
 
-reg tasa_informal_independientes N_min ln_vab_2024, robust
+reg tasa_informal_independientes N_min ln_vab_pc_2024, robust
 estimates store m2
 
 reg itpp_2023 N_min, robust
 estimates store m3
 
-reg itpp_2023 N_min ln_vab_2024, robust
+reg itpp_2023 N_min ln_vab_pc_2024, robust
 estimates store m4
 
 esttab m1 m2 m3 m4 using "`outfile'", replace ///
@@ -55,7 +55,7 @@ esttab m1 m2 m3 m4 using "`outfile'", replace ///
     r2 noobs ///
     keep(N_min _cons) order(N_min _cons) ///
     varlabels(_cons "Constante") ///
-    mtitles("Informalidad" "Informalidad + VAB" "ITPP" "ITPP + VAB") ///
+    mtitles("Informalidad" "Informalidad + VAB pc" "ITPP" "ITPP + VAB pc") ///
     title("Tabla 3. Regulación de entrada, política e informalidad / ITPP") ///
     nonotes label
 
@@ -68,13 +68,13 @@ estimates clear
 reg tasa_informal_independientes rile_prom, robust
 estimates store m1
 
-reg tasa_informal_independientes rile_prom ln_vab_2024, robust
+reg tasa_informal_independientes rile_prom ln_vab_pc_2024, robust
 estimates store m2
 
 reg itpp_2023 rile_prom, robust
 estimates store m3
 
-reg itpp_2023 rile_prom ln_vab_2024, robust
+reg itpp_2023 rile_prom ln_vab_pc_2024, robust
 estimates store m4
 
 esttab m1 m2 m3 m4 using "`outfile'", append ///
@@ -93,13 +93,13 @@ estimates clear
 reg tasa_informal_independientes pct_anios_pj, robust
 estimates store m1
 
-reg tasa_informal_independientes pct_anios_pj ln_vab_2024, robust
+reg tasa_informal_independientes pct_anios_pj ln_vab_pc_2024, robust
 estimates store m2
 
 reg itpp_2023 pct_anios_pj, robust
 estimates store m3
 
-reg itpp_2023 pct_anios_pj ln_vab_2024, robust
+reg itpp_2023 pct_anios_pj ln_vab_pc_2024, robust
 estimates store m4
 
 esttab m1 m2 m3 m4 using "`outfile'", append ///
@@ -118,13 +118,13 @@ estimates clear
 reg tasa_informal_independientes pct_pj_2001_2026, robust
 estimates store m1
 
-reg tasa_informal_independientes pct_pj_2001_2026 ln_vab_2024, robust
+reg tasa_informal_independientes pct_pj_2001_2026 ln_vab_pc_2024, robust
 estimates store m2
 
 reg itpp_2023 pct_pj_2001_2026, robust
 estimates store m3
 
-reg itpp_2023 pct_pj_2001_2026 ln_vab_2024, robust
+reg itpp_2023 pct_pj_2001_2026 ln_vab_pc_2024, robust
 estimates store m4
 
 esttab m1 m2 m3 m4 using "`outfile'", append ///
@@ -144,13 +144,13 @@ estimates clear
 reg tasa_informal_independientes pct_pj_2015_2026, robust
 estimates store m1
 
-reg tasa_informal_independientes pct_pj_2015_2026 ln_vab_2024, robust
+reg tasa_informal_independientes pct_pj_2015_2026 ln_vab_pc_2024, robust
 estimates store m2
 
 reg itpp_2023 pct_pj_2015_2026, robust
 estimates store m3
 
-reg itpp_2023 pct_pj_2015_2026 ln_vab_2024, robust
+reg itpp_2023 pct_pj_2015_2026 ln_vab_pc_2024, robust
 estimates store m4
 
 esttab m1 m2 m3 m4 using "`outfile'", append ///
@@ -160,7 +160,7 @@ esttab m1 m2 m3 m4 using "`outfile'", append ///
     varlabels(_cons "Constante") ///
     nomtitles nonumbers nonotes ///
     label ///
-    addnote("Cada fila es una regresión bivariada independiente (esa X sola). Las columnas ""+ VAB"" agregan Ln VAB 2024 como control (coeficiente omitido por brevedad)." ///
+    addnote("Cada fila es una regresión bivariada independiente (esa X sola). Las columnas ""+ VAB pc"" agregan Ln VAB per cápita 2024 como control (coeficiente omitido por brevedad)." ///
             "Errores estándar robustos entre paréntesis. N=24 en todas las especificaciones." ///
             "* p<0.10, ** p<0.05, *** p<0.01.")
 
