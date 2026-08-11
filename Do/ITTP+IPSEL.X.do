@@ -6,7 +6,10 @@
 *   itpp_2023        (ITPP 2023, calidad institucional, escala 0-10)
 *   N_min            (procedimientos mínimos para constituir una SRL)
 *   ipsel_74         (IPSEL 2023, escala 0-74 — IDDP, Fund. País Abierto y Digital)
-*   idx_itpp_ipsel   (índice compuesto 50/50 ITPP-IPSEL, escala 0-100; ver construcción abajo)
+*   digital_proc     (D2: digitalización del trámite, escala 0-1; 0=100% presencial, 1=100% digital.
+*                      Construida como (3 - d2_modo_tramitacion)/3 a partir de la escala 0-3 del PDF
+*                      DRIL v2 (0=100% digital, 1=Mixto digital, 2=Mixto presencial, 3=100% presencial))
+*   idx_itpp_ipsel   (índice compuesto 1/3 ITPP + 1/3 IPSEL + 1/3 D2, escala 0-100; ver construcción abajo)
 *
 * Y (6 variables dependientes):
 *   Y1 = tasa_informal_independientes (informalidad de independientes/cuentapropistas, EPH 3T2025)
@@ -35,22 +38,39 @@ cap which esttab
 if _rc ssc install estout, replace
 
 *---------------------------------------------------------
-* CONSTRUCCIÓN DEL ÍNDICE COMPUESTO 50/50 ITPP-IPSEL
+* CONSTRUCCIÓN DEL ÍNDICE COMPUESTO 1/3 ITPP - 1/3 IPSEL - 1/3 D2
 *
-* ITPP e IPSEL vienen en escalas distintas (0-10 y 0-74). Un promedio simple
-* sobre los valores crudos le daría a IPSEL un peso ~7,4 veces mayor. Por eso
-* cada componente se reescala primero a 0-100 dividiendo por su MÁXIMO TEÓRICO
-* (no por el máximo observado), de modo que el índice no dependa de los valores
-* extremos de esta muestra de 24 provincias y sea replicable con otros datos.
+* ITPP, IPSEL y D2 vienen en escalas distintas (0-10, 0-74 y 0-1). Un promedio
+* simple sobre los valores crudos le daría a IPSEL un peso ~7,4 veces mayor y a
+* D2 un peso ~10 veces menor que a ITPP. Por eso cada componente se reescala
+* primero a 0-100 dividiendo por su MÁXIMO TEÓRICO (no por el máximo observado),
+* de modo que el índice no dependa de los valores extremos de esta muestra de
+* 24 provincias y sea replicable con otros datos.
+*
+* digital_proc ya viene en escala 0-1 (0=100% presencial, 1=100% digital),
+* construida como (3 - d2_modo_tramitacion) / 3 a partir de la variable D2
+* (0=100% digital a 3=100% presencial) del PDF DRIL v2. Por eso su reescalado
+* a 0-100 es simplemente *100.
 *---------------------------------------------------------
-gen double itpp_100  = (itpp_2023 / 10) * 100
-gen double ipsel_100 = (ipsel_74  / 74) * 100
+* El .dta ya trae itpp_100/ipsel_100/idx_itpp_ipsel precalculados (versión 50/50
+* sin D2) de una corrida anterior. Los recalculamos acá con la fórmula 1/3-1/3-1/3
+* para que el .do sea autocontenido y no dependa de lo que haya quedado guardado
+* en el .dta. cap drop los hace idempotentes (no falla si ya existen o no existen).
+*---------------------------------------------------------
+cap drop itpp_100
+cap drop ipsel_100
+cap drop digital_100
+cap drop idx_itpp_ipsel
 
-gen double idx_itpp_ipsel = 0.5 * itpp_100 + 0.5 * ipsel_100
+gen double itpp_100    = (itpp_2023 / 10) * 100
+gen double ipsel_100   = (ipsel_74  / 74) * 100
+gen double digital_100 = digital_proc * 100
+
+gen double idx_itpp_ipsel = (1/3) * itpp_100 + (1/3) * ipsel_100 + (1/3) * digital_100
 
 * --- Chequeo de la construcción del índice ---
-summarize itpp_100 ipsel_100 idx_itpp_ipsel
-correlate itpp_100 ipsel_100 idx_itpp_ipsel
+summarize itpp_100 ipsel_100 digital_100 idx_itpp_ipsel
+correlate itpp_100 ipsel_100 digital_100 idx_itpp_ipsel
 
 *---------------------------------------------------------
 * ETIQUETAS DE VARIABLES
@@ -58,9 +78,11 @@ correlate itpp_100 ipsel_100 idx_itpp_ipsel
 label variable itpp_2023                    "ITPP 2023"
 label variable N_min                        "N_min"
 label variable ipsel_74                     "IPSEL 2023 (0-74)"
+label variable digital_proc                 "Digitalización D2 (0=presencial, 1=digital)"
 label variable itpp_100                     "ITPP reescalado 0-100"
 label variable ipsel_100                    "IPSEL reescalado 0-100"
-label variable idx_itpp_ipsel               "Índice 50/50 ITPP-IPSEL (0-100)"
+label variable digital_100                  "Digitalización D2 reescalado 0-100"
+label variable idx_itpp_ipsel               "Índice 1/3 ITPP-1/3 IPSEL-1/3 D2 (0-100)"
 label variable ln_vab_pc_2024               "Ln VAB per cápita 2024"
 label variable tasa_informal_independientes "Informalidad (independientes)"
 label variable pilar1_tamano_estado         "Pilar 1: Tamaño del Estado"
@@ -226,8 +248,7 @@ esttab m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 using "`outfile'", append ///
     label
 
 *=========================================================
-* BLOQUE 4: Índice 50/50 ITPP-IPSEL
-* (último bloque: se agrega la nota final con leyenda de significancia)
+* BLOQUE 4: Índice 1/3 ITPP - 1/3 IPSEL - 1/3 D2
 *=========================================================
 estimates clear
 
@@ -273,9 +294,60 @@ esttab m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 using "`outfile'", append ///
     keep(idx_itpp_ipsel _cons) order(idx_itpp_ipsel _cons) ///
     varlabels(_cons "Constante") ///
     nomtitles nonumbers nonotes ///
+    label
+
+*=========================================================
+* BLOQUE 5: D2 — Digitalización del proceso (digital_proc)
+* (último bloque: se agrega la nota final con leyenda de significancia)
+*=========================================================
+estimates clear
+
+reg tasa_informal_independientes digital_proc, robust
+estimates store m1
+
+reg tasa_informal_independientes digital_proc ln_vab_pc_2024, robust
+estimates store m2
+
+reg pilar1_tamano_estado digital_proc, robust
+estimates store m3
+
+reg pilar1_tamano_estado digital_proc ln_vab_pc_2024, robust
+estimates store m4
+
+reg pilar2_autonomia_financiera digital_proc, robust
+estimates store m5
+
+reg pilar2_autonomia_financiera digital_proc ln_vab_pc_2024, robust
+estimates store m6
+
+reg pilar3_desarrollo_economico digital_proc, robust
+estimates store m7
+
+reg pilar3_desarrollo_economico digital_proc ln_vab_pc_2024, robust
+estimates store m8
+
+reg pilar4_capital_humano digital_proc, robust
+estimates store m9
+
+reg pilar4_capital_humano digital_proc ln_vab_pc_2024, robust
+estimates store m10
+
+reg icp_total_2024 digital_proc, robust
+estimates store m11
+
+reg icp_total_2024 digital_proc ln_vab_pc_2024, robust
+estimates store m12
+
+esttab m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 using "`outfile'", append ///
+    b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) ///
+    r2 noobs ///
+    keep(digital_proc _cons) order(digital_proc _cons) ///
+    varlabels(_cons "Constante") ///
+    nomtitles nonumbers nonotes ///
     label ///
     addnote("Cada fila es una regresión bivariada independiente (esa X sola). Las columnas ""+ VAB pc"" agregan Ln VAB per cápita 2024 como control (coeficiente omitido por brevedad)." ///
-            "Índice 50/50 ITPP-IPSEL = 0,5*(ITPP/10*100) + 0,5*(IPSEL/74*100). Cada componente se reescala a 0-100 por su máximo teórico antes de promediar, para que ambos pesen igual." ///
+            "digital_proc (D2) = (3 - d2_modo_tramitacion) / 3, donde d2_modo_tramitacion es la escala 0-3 del PDF DRIL v2 (0=100% digital, 1=Mixto digital, 2=Mixto presencial, 3=100% presencial). digital_proc va de 0 (100% presencial) a 1 (100% digital)." ///
+            "Índice 1/3 ITPP-1/3 IPSEL-1/3 D2 = (1/3)*(ITPP/10*100) + (1/3)*(IPSEL/74*100) + (1/3)*(digital_proc*100). Cada componente se reescala a 0-100 por su máximo teórico antes de promediar, para que los tres pesen igual." ///
             "VAB per cápita = vab_2024_mp2004 / poblacion_censo2022 (INDEC, Censo Nacional 2022, resultados definitivos)." ///
             "Y: informalidad de independientes (EPH 3T2025); pilares 1-4 e ICP total (ESEADE ICP 2024, escala 0-10)." ///
             "Errores estándar robustos entre paréntesis. N=24 en todas las especificaciones." ///
