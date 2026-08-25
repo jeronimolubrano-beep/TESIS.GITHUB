@@ -171,3 +171,11 @@ di "Tabla 3 exportada a: `outfile'"
 *=========================================================
 * FIN
 *=========================================================
+************ ESTADISTICA DESCRIPTIVA Nmin ****************
+
+eststo clear
+estpost summarize N_min
+esttab using "Tabla_Descriptiva_Nmin.tex", replace ///
+    cells("count(fmt(%9.0f) label(N)) mean(fmt(%9.2f) label(Media)) sd(fmt(%9.2f) label(Desvío Est.)) min(fmt(%9.0f) label(Mín)) max(fmt(%9.0f) label(Máx))") ///
+    nomtitle nonumber noobs label ///
+    title("Estadísticas descriptivas: N\_min")

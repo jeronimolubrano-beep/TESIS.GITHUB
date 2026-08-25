@@ -1,0 +1,67 @@
+----------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/jeron/Documents/TESIS/TESIS.GITHUB/Primeras tablas/Corr_Independientes.log
+  log type:  text
+ opened on:  21 Aug 2026, 15:19:46
+
+. 
+. di as text _n "{hline 80}"
+
+--------------------------------------------------------------------------------
+
+. di as text "MATRIZ DE CORRELACIONES — VARIABLES INDEPENDIENTES (N=24 provincias)"
+MATRIZ DE CORRELACIONES — VARIABLES INDEPENDIENTES (N=24 provincias)
+
+. di as text "{hline 80}"
+--------------------------------------------------------------------------------
+
+. 
+. * Matriz de correlaciones simple (Pearson), con las observaciones usadas
+. correlate `indep_vars'
+(obs=24)
+
+             |    N_min rile_p~m pct_an~j digita~c ipsel_74 itp~2023
+-------------+------------------------------------------------------
+       N_min |   1.0000
+   rile_prom |   0.1282   1.0000
+pct_anios_pj |  -0.0311  -0.6105   1.0000
+digital_proc |  -0.2992   0.2255  -0.2152   1.0000
+    ipsel_74 |  -0.2437   0.3053  -0.1129   0.5818   1.0000
+   itpp_2023 |  -0.2484   0.0197  -0.0753   0.4779   0.5699   1.0000
+
+
+. 
+. di as text _n "Matriz con N de observaciones pareadas por celda (pwcorr):"
+
+Matriz con N de observaciones pareadas por celda (pwcorr):
+
+. pwcorr `indep_vars', obs
+
+             |    N_min rile_p~m pct_an~j digita~c ipsel_74 itp~2023
+-------------+------------------------------------------------------
+       N_min |   1.0000 
+             |       24
+             |
+   rile_prom |   0.1282   1.0000 
+             |       24       24
+             |
+pct_anios_pj |  -0.0311  -0.6105   1.0000 
+             |       24       24       24
+             |
+digital_proc |  -0.2992   0.2255  -0.2152   1.0000 
+             |       24       24       24       24
+             |
+    ipsel_74 |  -0.2437   0.3053  -0.1129   0.5818   1.0000 
+             |       24       24       24       24       24
+             |
+   itpp_2023 |  -0.2484   0.0197  -0.0753   0.4779   0.5699   1.0000 
+             |       24       24       24       24       24       24
+             |
+
+. 
+. log close
+      name:  <unnamed>
+       log:  /Users/jeron/Documents/TESIS/TESIS.GITHUB/Primeras tablas/Corr_Independientes.log
+  log type:  text
+ closed on:  21 Aug 2026, 15:19:46
+----------------------------------------------------------------------------------------------------------------------------------------------------
