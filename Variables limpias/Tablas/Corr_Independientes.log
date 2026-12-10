@@ -1,0 +1,71 @@
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Tablas/Corr_Independientes.log
+  log type:  text
+ opened on:  17 Nov 2026, 11:47:21
+
+. 
+. di as text _n "{hline 80}"
+
+--------------------------------------------------------------------------------
+
+. di as text "MATRIZ DE CORRELACIONES — VARIABLES INDEPENDIENTES (N=24 provincias)"
+MATRIZ DE CORRELACIONES — VARIABLES INDEPENDIENTES (N=24 provincias)
+
+. di as text "{hline 80}"
+--------------------------------------------------------------------------------
+
+. 
+. * Matriz de correlaciones simple (Pearson), con las observaciones usadas
+. correlate `indep_vars'
+(obs=24)
+
+             |    n_min digita~c pct_di~l ipsel_74 rile_f~l pct_an~j ln_~2024
+-------------+---------------------------------------------------------------
+       n_min |   1.0000
+digital_proc |  -0.5681   1.0000
+ pct_digital |  -0.4539   0.8793   1.0000
+    ipsel_74 |  -0.4885   0.5817   0.4746   1.0000
+  rile_final |   0.1065   0.0214   0.1171   0.1209   1.0000
+pct_anios_pj |   0.1161  -0.2152  -0.2017  -0.1129   0.0695   1.0000
+ln_vab_~2024 |  -0.2604   0.3490   0.4023   0.0804  -0.1237  -0.3569   1.0000
+
+
+. 
+. di as text _n "Matriz con N de observaciones pareadas por celda (pwcorr):"
+
+Matriz con N de observaciones pareadas por celda (pwcorr):
+
+. pwcorr `indep_vars', obs
+
+             |    n_min digita~c pct_di~l ipsel_74 rile_f~l pct_an~j ln_~2024
+-------------+---------------------------------------------------------------
+       n_min |   1.0000 
+             |       24
+             |
+digital_proc |  -0.5681   1.0000 
+             |       24       24
+             |
+ pct_digital |  -0.4539   0.8793   1.0000 
+             |       24       24       24
+             |
+    ipsel_74 |  -0.4885   0.5817   0.4746   1.0000 
+             |       24       24       24       24
+             |
+  rile_final |   0.1065   0.0214   0.1171   0.1209   1.0000 
+             |       24       24       24       24       24
+             |
+pct_anios_pj |   0.1161  -0.2152  -0.2017  -0.1129   0.0695   1.0000 
+             |       24       24       24       24       24       24
+             |
+ln_vab_~2024 |  -0.2604   0.3490   0.4023   0.0804  -0.1237  -0.3569   1.0000 
+             |       24       24       24       24       24       24       24
+             |
+
+. 
+. log close
+      name:  <unnamed>
+       log:  /Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Tablas/Corr_Independientes.log
+  log type:  text
+ closed on:  17 Nov 2026, 11:47:21
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

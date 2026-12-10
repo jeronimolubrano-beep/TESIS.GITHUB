@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Matriz de correlaciones — variables independientes}
+\begin{tabular}{l*{7}{c}}
+\hline\hline
+                &\multicolumn{7}{c}{(1)}                                                                                                             \\
+                &\multicolumn{7}{c}{}                                                                                                                \\
+                & Tramites         &Indice Digitalizacion         &% Digitalizacion         &IPSEL 2023 (0-74)         &     RILE         &% Años PJ         &Log VAB per capita         \\
+\hline
+Tramites        &        1         &                  &                  &                  &                  &                  &                  \\
+Indice Digitalizacion&   -0.568\sym{**} &        1         &                  &                  &                  &                  &                  \\
+% Digitalizacion&   -0.454\sym{*}  &    0.879\sym{***}&        1         &                  &                  &                  &                  \\
+IPSEL 2023 (0-74)&   -0.488\sym{*}  &    0.582\sym{**} &    0.475\sym{*}  &        1         &                  &                  &                  \\
+RILE            &    0.106         &   0.0214         &    0.117         &    0.121         &        1         &                  &                  \\
+% Años PJ       &    0.116         &   -0.215         &   -0.202         &   -0.113         &   0.0695         &        1         &                  \\
+Log VAB per capita&   -0.260         &    0.349         &    0.402         &   0.0804         &   -0.124         &   -0.357         &        1         \\
+\hline\hline
+\multicolumn{8}{l}{\footnotesize \sym{*} \(p<0.05\), \sym{**} \(p<0.01\), \sym{***} \(p<0.001\)}\\
+\end{tabular}
+\end{table}

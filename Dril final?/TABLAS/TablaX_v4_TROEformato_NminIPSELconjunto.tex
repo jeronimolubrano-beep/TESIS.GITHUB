@@ -1,0 +1,39 @@
+{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\froman Times New Roman;}}\fs18
+\qc\b N_min e IPSEL (regresi\u243?n conjunta, controlando por Ln VAB per c\u225?pita) sobre sub-indicadores, pilares ESEADE e ITPP\b0\par\par
+\ql
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl\b Variable dependiente\cell N_min\cell IPSEL\cell Ln VAB\cell Const.\cell R2\cell\b0
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Salario Privado\cell -0.3358\line (0.2397)\cell -0.0959{\super a}\line (0.0300)\cell 4.6198{\super a}\line (0.3700)\cell 32.5181{\super a}\line (4.4088)\cell 0.8609\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Trabajadores Activos\cell -0.0922\line (0.1847)\cell 0.0828\line (0.0496)\cell 2.2936{\super a}\line (0.7702)\cell 9.1204{\super a}\line (3.1118)\cell 0.6358\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Mortalidad Infantil\cell 0.4673{\super c}\line (0.2620)\cell 0.2190{\super a}\line (0.0526)\cell 1.5565{\super b}\line (0.6659)\cell -3.4358\line (5.4146)\cell 0.4987\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Esperanza de Vida\cell 0.3568{\super c}\line (0.1717)\cell 0.0741{\super b}\line (0.0300)\cell 3.2068{\super a}\line (0.3904)\cell 12.6117{\super a}\line (2.9456)\cell 0.6194\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Cobertura de Salud\cell -0.1874\line (0.4302)\cell -0.0367\line (0.0550)\cell 3.4078{\super a}\line (0.9652)\cell 23.8373{\super a}\line (7.2397)\cell 0.5482\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl ITPP 2023\cell 0.3972{\super c}\line (0.2219)\cell 0.1407{\super a}\line (0.0346)\cell 0.8072\line (0.5151)\cell 0.4931\line (3.3345)\cell 0.4500\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Pilar Desarrollo Econ\u243?mico\cell -0.0574\line (0.0763)\cell 0.0046\line (0.0175)\cell 2.3121{\super a}\line (0.3153)\cell 13.4876{\super a}\line (1.6336)\cell 0.7768\cell
+\row
+\trowd\trgaph80\cellx1800\cellx3600\cellx5400\cellx7200\cellx9000\cellx10800
+\intbl Pilar Capital Humano\cell -0.1168\line (0.1410)\cell 0.0684{\super a}\line (0.0218)\cell 2.6765{\super a}\line (0.3559)\cell 14.7706{\super a}\line (2.8881)\cell 0.7956\cell
+\row
+\pard\par
+\fs16 Notas: cada fila es una \u250?nica regresi\u243?n conjunta Y = Trámites + IPSEL + Ln VAB per c\u225?pita 2024, con errores est\u225?ndar robustos entre par\u233?ntesis debajo de cada coeficiente.\par
+a = significativo al 1%, b = al 5%, c = al 10%.\par
+IPSEL = ipsel_74 (IPSEL 2023, escala 0-74, mayor = mejor madurez de gobierno electr\u243?nico).\par
+Salario Privado, Trabajadores Activos, Mortalidad Infantil, Esperanza de Vida y Cobertura de Salud son sub-indicadores desagregados del ICP (ESEADE, Informe Provincial 2025), en escala de \u237?ndice 0-10 (10 = mejor desempe\u241?o relativo). En Mortalidad Infantil el \u237?ndice ya est\u225? invertido: un valor mayor implica menor mortalidad relativa, no una tasa de mortalidad m\u225?s alta.\par
+Pilar Desarrollo Econ\u243?mico y Pilar Capital Humano son los pilares AGREGADOS del ICP (ESEADE), en la misma escala 0-10 -- no son los sub-indicadores desagregados de las filas anteriores.\par
+ITPP 2023 (CIPPEC DT245) se incluye como variable de robustez institucional; no debe interpretarse como proxy de Autonom\u237?a Financiera del ICP por la circularidad ya documentada entre ambos \u237?ndices (ITPP compone ~40% del Pilar 2).\par
+N=24 en todas las especificaciones (verificado internamente por fila; ver el log de Stata si alguna dio distinto de 24).\par
+}

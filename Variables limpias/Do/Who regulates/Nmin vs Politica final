@@ -1,0 +1,29 @@
+*===========================================================
+* Tabla 4 v1 — Who Regulates: N_min, IPSEL e Índice combinado
+* sobre RILE + %AñosPJ (+ Ln VAB per cápita)
+* Y en columnas, X en filas (misma convención que Tabla 6 y Tabla X)
+*===========================================================
+
+* --- Ajustar ruta si hace falta ---
+use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Datos/DRIL_v3_merged_RILE_2.dta", clear
+cd "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Tablas"
+* --- Verificar/instalar estout (esttab) si hiciera falta ---
+cap which esttab
+if _rc ssc install estout, replace
+
+eststo clear
+
+eststo clear
+eststo m1: reg n_min                   rile_final ln_vab_pc_2024, robust
+eststo m2: reg n_min                   pct_anios_pj_total ln_vab_pc_2024, robust
+eststo m3: reg ipsel_74                rile_final ln_vab_pc_2024, robust
+eststo m4: reg ipsel_74                pct_anios_pj_total ln_vab_pc_2024, robust
+eststo m5: reg indice_carga_regulatoria rile_final ln_vab_pc_2024, robust
+eststo m6: reg indice_carga_regulatoria pct_anios_pj_total ln_vab_pc_2024, robust
+
+esttab m1 m2 m3 m4 m5 m6 using "Tabla4_WhoRegulates_v2.tex", replace ///
+    b(3) se(3) star(* 0.10 ** 0.05 *** 0.01) ///
+    mtitles("N_min" "N_min" "IPSEL" "IPSEL" "Índice comb." "Índice comb.") ///
+    order(rile_final pct_anios_pj_total ln_vab_pc_2024) ///
+    coeflabels(rile_final "RILE" pct_anios_pj_total "%AñosPJ" ln_vab_pc_2024 "Ln VAB per cápita 2024") ///
+    stats(N r2, fmt(0 3) labels("Observations" "R-squared"))

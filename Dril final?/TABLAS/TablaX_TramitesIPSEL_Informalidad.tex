@@ -1,0 +1,27 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{Tabla X. Trámites e IPSEL como determinantes de la informalidad, con controles acumulados}
+\begin{tabular}{l*{3}{c}}
+\hline\hline
+                    &Informalidad (independientes)                                    \\
+                    &\multicolumn{1}{c}{(1)}         &\multicolumn{1}{c}{(2)}         &\multicolumn{1}{c}{(3)}         \\
+\hline
+Trámites            &       2.831         &       0.750         &       0.646         \\
+                    &     (1.677)         &     (1.062)         &     (1.104)         \\
+IPSEL               &      -0.398         &      -0.468\sym{**} &      -0.451\sym{***}\\
+                    &     (0.317)         &     (0.167)         &     (0.125)         \\
+Ln VAB per cápita   &                     &     -19.473\sym{***}&     -17.954\sym{***}\\
+                    &                     &     (2.498)         &     (2.932)         \\
+% Años PJ           &                     &                     &       0.075         \\
+                    &                     &                     &     (0.070)         \\
+Constante           &      52.067\sym{*}  &      -8.196         &      -5.291         \\
+                    &    (25.084)         &    (20.250)         &    (17.708)         \\
+\hline
+\(R^{2}\)           &       0.183         &       0.666         &       0.690         \\
+\hline\hline
+\multicolumn{4}{l}{\footnotesize Columna (1): Trámites + IPSEL. Columna (2): + Ln VAB per cápita 2024. Columna (3): + % Años PJ.}\\
+\multicolumn{4}{l}{\footnotesize Trámites = número mínimo de trámites. IPSEL 2023 = Índice Provincial de Servicios en Línea (0-74).}\\
+\multicolumn{4}{l}{\footnotesize Errores estándar robustos entre paréntesis. N=24.}\\
+\multicolumn{4}{l}{\footnotesize * p<0.10, ** p<0.05, *** p<0.01.}\\
+\end{tabular}
+\end{table}

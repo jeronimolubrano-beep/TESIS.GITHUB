@@ -28,24 +28,25 @@
 clear all
 set more off
 
-cd "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Primeras tablas"
+cd "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Tablas"
 
-use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Bases de datos/DRIL_P_clean.dta", clear
+use "/Users/jeron/Documents/TESIS/TESIS.GITHUB/Variables limpias/Datos/DRIL_v3_merged_RILE_2.dta", clear
 
 *---------------------------------------------------------
 * ETIQUETAS DE VARIABLES
 *---------------------------------------------------------
-label variable N_min                "N_min"
-label variable rile_prom            "RILE"
-label variable pct_anios_pj         "% Años PJ"
-label variable digital_proc         "D2 (digitalización)"
+label variable n_min                "Tramites"
+label variable digital_proc         "Indice Digitalizacion"
+label variable pct_digital          "% Digitalizacion"
 label variable ipsel_74             "IPSEL 2023 (0-74)"
-label variable itpp_2023            "ITPP 2023"
+label variable rile_final            "RILE"
+label variable pct_anios_pj         "% Años PJ"
+label variable ln_vab_pc_2024       "Log VAB per capita"
 
 *---------------------------------------------------------
 * LISTA DE VARIABLES INDEPENDIENTES
 *---------------------------------------------------------
-local indep_vars N_min rile_prom pct_anios_pj digital_proc ipsel_74 itpp_2023
+local indep_vars n_min digital_proc pct_digital ipsel_74 rile_final pct_anios_pj ln_vab_pc_2024
 
 *---------------------------------------------------------
 * MATRIZ DE CORRELACIONES
@@ -72,7 +73,7 @@ log close
 cap which esttab
 if _rc ssc install estout, replace
 estpost correlate `indep_vars', matrix
-esttab using "Tabla_Corr_Independientes.rtf", replace ///
+esttab using "Tabla_Corr_Independientes.tex", replace ///
     unstack not noobs compress ///
     title("Matriz de correlaciones — variables independientes") ///
     label
@@ -82,3 +83,9 @@ di as text _n "Listo. Log guardado en: Corr_Independientes.log"
 *=========================================================
 * FIN
 *=========================================================
+
+*LISTA IPSEL
+
+sort ipsel_74 provincia
+texsave provincia ipsel_74 using "ipsel_ranking.tex", ///
+    title("IPSEL 1974 por provincia") varlabels frag replace

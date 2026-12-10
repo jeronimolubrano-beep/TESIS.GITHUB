@@ -1,0 +1,31 @@
+{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\froman Times New Roman;}}\fs20
+\qc\b N_min y Ln VAB per \u225?pita sobre sub-indicadores ESEADE e ITPP\b0\par\par
+\ql
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl\b Variable dependiente\cell N_min\cell Ln VAB pc 2024\cell Constante\cell R2\cell\b0
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl Salario Privado\cell -0.0766\line (0.2062)\cell 4.6774{\super a}\line (0.5615)\cell 25.3995{\super a}\line (3.0598)\cell 0.8029\cell
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl Trabajadores Activos\cell -0.4150\line (0.2922)\cell 2.1995{\super b}\line (0.8305)\cell 16.1606{\super b}\line (6.4847)\cell 0.5554\cell
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl Mortalidad Infantil\cell -0.1741\line (0.2875)\cell 1.4076\line (1.0273)\cell 13.2826{\super b}\line (5.4177)\cell 0.1120\cell
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl Esperanza de Vida\cell 0.1546\line (0.1873)\cell 3.1568{\super a}\line (0.4573)\cell 18.1223{\super a}\line (2.3386)\cell 0.5616\cell
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl Cobertura de Salud\cell -0.1598\line (0.3504)\cell 3.3882{\super a}\line (0.9421)\cell 21.7303{\super a}\line (4.0097)\cell 0.5417\cell
+\row
+\trowd\trgaph80\cellx3400\cellx5000\cellx6600\cellx8200\cellx9000
+\intbl ITPP 2023\cell -0.0369\line (0.2669)\cell 0.6938\line (0.6124)\cell 11.4133{\super a}\line (3.6229)\cell 0.0584\cell
+\row
+\pard\par
+\fs16 Notas: cada fila es una regresi\u243?n independiente Y = N_min + Ln VAB per \u225?pita 2024, con errores est\u225?ndar robustos entre par\u233?ntesis debajo de cada coeficiente, replicando el formato de la Tabla IV de Djankov et al. (2002): variable dependiente en fila, N_min y el control conjunto en columnas de la misma especificaci\u243?n (no hay columna \u8220?sola\u8221? sin VAB).\par
+a = significativo al 1%, b = al 5%, c = al 10%.\par
+Salario Privado, Trabajadores Activos, Mortalidad Infantil, Esperanza de Vida y Cobertura de Salud son sub-indicadores desagregados del ICP (ESEADE, Informe Provincial 2025), en escala de \u237?ndice 0-10 (normalizaci\u243?n min-max entre las 24 provincias; 10 = mejor desempe\u241?o relativo), no en unidades originales. En Mortalidad Infantil el \u237?ndice ya est\u225? invertido: un valor mayor implica menor mortalidad relativa (mejor resultado), no una tasa de mortalidad m\u225?s alta.\par
+ITPP 2023 (CIPPEC DT245) se incluye como variable de robustez institucional. No debe interpretarse como proxy de Autonom\u237?a Financiera del ICP por la circularidad ya documentada entre ambos \u237?ndices (ITPP compone ~40% del Pilar 2).\par
+N=24 en todas las especificaciones (verificado internamente fila por fila; ver el log de Stata si alguna dio distinto de 24).\par
+}
